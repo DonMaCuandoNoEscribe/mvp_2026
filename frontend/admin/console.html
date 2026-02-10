@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Liga MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        /* Admin specific inline styles for console layout */
+        .admin-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .game-admin-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .game-admin-header {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--glass-border);
+            cursor: pointer;
+        }
+
+        .game-admin-header:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .game-meta h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .game-meta span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .game-stats {
+            text-align: right;
+        }
+
+        .stat-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .stat-badge.open {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-success);
+        }
+
+        .stat-badge.full {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-warning);
+        }
+
+        .game-admin-body {
+            padding: 0;
+            display: none;
+            /* Hidden by default, toggled via JS (simulated) */
+        }
+
+        .game-admin-body.active {
+            display: block;
+        }
+
+        /* Table Styles */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .admin-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.75rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .admin-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .player-cell {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .status-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-confirmed {
+            background-color: var(--accent-success);
+        }
+
+        .status-pending {
+            background-color: var(--accent-warning);
+        }
+
+        .action-cell {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-xs {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            border-radius: 4px;
+        }
+
+        .create-modal {
+            display: none;
+            /* Hidden by default */
+            background-color: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .create-modal.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo-container">
+                <h1>LIGA ADMIN</h1>
+            </div>
+            <button class="icon-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+        </header>
+
+        <main class="page-content">
+            <div class="admin-toolbar">
+                <h3>Partidos Activos</h3>
+                <button class="btn btn-primary btn-sm"
+                    onclick="document.getElementById('createModal').classList.toggle('active')">
+                    + Crear Partido
+                </button>
+            </div>
+
+            <!-- Create Game Form (Collapsible) -->
+            <div id="createModal" class="create-modal">
+                <h4 style="margin-bottom: 1rem;">Nuevo Partido</h4>
+                <form>
+                    <div class="form-group">
+                        <label>Título</label>
+                        <input type="text" class="form-input" value="Vóley Mixto - ">
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>Fecha</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>Hora</label>
+                            <input type="time" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio (S/)</label>
+                        <input type="number" class="form-input" value="20">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="document.getElementById('createModal').classList.remove('active')">Cancelar</button>
+                        <button type="button" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Game List -->
+            <div class="game-list">
+
+                <!-- Game 1: Active with Registrations -->
+                <article class="game-admin-card">
+                    <div class="game-admin-header" onclick="this.nextElementSibling.classList.toggle('active')">
+                        <div class="game-meta">
+                            <h4>Vóley Mixto - Intermedio</h4>
+                            <span>Sab 15 Feb • 6:00 PM</span>
+                        </div>
+                        <div class="game-stats">
+                            <span class="stat-badge open">4/12 Inscritos</span>
+                            <small style="display: block; color: var(--text-muted); margin-top: 2px;">▼</small>
+                        </div>
+                    </div>
+
+                    <div class="game-admin-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Jugador</th>
+                                    <th>Nivel</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="player-cell">Juan Pérez<br><small
+                                            style="color:var(--text-muted)">999...123</small></td>
+                                    <td>3</td>
+                                    <td>
+                                        <div class="status-cell"><span class="status-indicator status-confirmed"></span>
+                                            Pagado</div>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-secondary btn-xs">X</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="player-cell">Maria X.<br><small
+                                            style="color:var(--text-muted)">988...222</small></td>
+                                    <td>4</td>
+                                    <td>
+                                        <div class="status-cell"><span class="status-indicator status-pending"></span>
+                                            Pendiente</div>
+                                    </td>
+                                    <td class="action-cell">
+                                        <button class="btn btn-primary btn-xs">✓</button>
+                                        <button class="btn btn-secondary btn-xs">X</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div style="padding: 1rem; border-top: 1px solid var(--glass-border); text-align: right;">
+                            <button class="btn btn-secondary btn-sm" style="color: var(--accent-danger);">Cancelar
+                                Partido</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Game 2: Empty/New -->
+                <article class="game-admin-card">
+                    <div class="game-admin-header" onclick="this.nextElementSibling.classList.toggle('active')">
+                        <div class="game-meta">
+                            <h4>Vóley Competitivo</h4>
+                            <span>Dom 16 Feb • 10:00 AM</span>
+                        </div>
+                        <div class="game-stats">
+                            <span class="stat-badge open">0/12 Inscritos</span>
+                            <small style="display: block; color: var(--text-muted); margin-top: 2px;">▼</small>
+                        </div>
+                    </div>
+
+                    <div class="game-admin-body">
+                        <div style="padding: 2rem; text-align: center; color: var(--text-muted); font-size: 0.875rem;">
+                            No hay jugadores registrados aún.
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

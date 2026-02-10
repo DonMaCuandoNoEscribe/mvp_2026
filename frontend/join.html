@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unirse al Partido - Liga MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="detail-header">
+            <a href="game_detail.html" class="icon-btn" aria-label="Volver">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+            </a>
+            <h1>Registro</h1>
+            <div style="width: 24px;"></div>
+        </header>
+
+        <main class="page-content">
+            <div class="game-summary-card">
+                <h3>Vóley Mixto - Intermedio</h3>
+                <p>Sábado 15 Feb, 6:00 PM</p>
+            </div>
+
+            <form class="join-form" action="confirmation.html">
+                <div class="form-group">
+                    <label for="fullname">Nombre Completo</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Ej. Juan Pérez" required
+                        class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp</label>
+                    <div class="input-with-prefix">
+                        <span class="prefix">+51</span>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="999 123 456" pattern="[0-9]{9}"
+                            required class="form-input">
+                    </div>
+                    <p class="input-help">Te enviaremos la confirmación aquí.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Tu Nivel de Juego</label>
+                    <div class="radio-group-vertical">
+                        <label class="radio-card">
+                            <input type="radio" name="skill" value="1">
+                            <div class="radio-content">
+                                <span class="radio-title">Principiante (1)</span>
+                                <span class="radio-desc">Recién estoy aprendiendo.</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="skill" value="2">
+                            <div class="radio-content">
+                                <span class="radio-title">Básico (2)</span>
+                                <span class="radio-desc">Conozco las reglas básicas.</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="skill" value="3" checked>
+                            <div class="radio-content">
+                                <span class="radio-title">Intermedio (3)</span>
+                                <span class="radio-desc">Juego regularmente.</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="skill" value="4">
+                            <div class="radio-content">
+                                <span class="radio-title">Avanzado (4)</span>
+                                <span class="radio-desc">Competitivo amateur.</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="skill" value="5">
+                            <div class="radio-content">
+                                <span class="radio-title">Experto (5)</span>
+                                <span class="radio-desc">Nivel selección/club.</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary full-width btn-lg">Continuar al Pago</button>
+                    <p class="secure-text">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        Tu cupo se reservará por 15 minutos
+                    </p>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>
