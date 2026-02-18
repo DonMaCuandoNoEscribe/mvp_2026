@@ -2,7 +2,7 @@
 
 ## Overview
 
-Liga is a court booking and open games platform for volleyball in Peru. Users can browse available games, join without creating an account, and pay via local methods (Yape/Plin).
+Liga is a court booking and open games platform for volleyball in Peru. Users can browse available games, join without creating an account, and pay via local methods (Yape/Plin/Cash).
 
 ---
 
@@ -15,7 +15,7 @@ Liga is a court booking and open games platform for volleyball in Peru. Users ca
 - **Operating Hours:** TBD (likely evenings and weekends)
 
 ### Revenue Model
-- Players pay per game slot (e.g., S/20 per person)
+- Players pay per game slot (e.g., S/5 per person)
 - No subscription or membership fees
 - Revenue = Price × Players - Operating costs (lights, equipment)
 
@@ -40,7 +40,6 @@ Liga is a court booking and open games platform for volleyball in Peru. Users ca
 
 **Team Size:**
 - Standard: 6 vs 6 (12 players)
-- Can configure per game (e.g., 4v4 = 8 players)
 
 ### Game Statuses
 | Status | Description |

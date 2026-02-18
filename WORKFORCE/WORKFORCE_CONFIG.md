@@ -19,6 +19,8 @@ Liga is a volleyball court booking and open games platform for Peru. The MVP ena
 | 03 | Full-Stack Developer | Full-Stack Dev | Build MVP: landing page, join flow, admin panel, WhatsApp integration, database |
 | 04 | DevOps Engineer | Cloud Engineer | Deployment on Vercel, CI/CD, Supabase setup, domain config, monitoring |
 | 05 | QA Agent | QA Agent | Test all flows, mobile testing, edge cases, Peru network conditions |
+| 06 | Web Designer | Web Designer | Visual polish, CSS architecture, animations, responsive fidelity, premium aesthetics |
+| 07 | Graphic Designer | Graphic Designer | Brand identity, logo/icon/asset creation via AI tools, prompt engineering, brand guidelines |
 
 ---
 
@@ -66,6 +68,8 @@ graph LR
 - `WORKFORCE/03_Full_Stack_Developer.md`
 - `WORKFORCE/04_DevOps_Engineer.md`
 - `WORKFORCE/05_QA_Agent.md`
+- `WORKFORCE/06_Web_Designer.md`
+- `WORKFORCE/07_Graphic_Designer.md`
 
 ---
 

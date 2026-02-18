@@ -1,116 +1,206 @@
-/* 
-   Liga MVP - Design System
-   Theme: Modern Dark & Elegant
+/*
+   Liga MVP - Design System v2.0
+   Web Designer: 06_Web_Designer
+   Theme: Professional Dark — Premium & Energetic
+   Updated: February 2026
 */
 
+/* ============================================================
+   1. DESIGN TOKENS (CSS Variables)
+   ============================================================ */
 :root {
-    /* Color Palette - Elegant Dark */
-    --bg-app: #0f1115;
-    --bg-card: #181b21;
-    --bg-card-hover: #1f232b;
+    /* --- Background Layers --- */
+    --bg-app: #0a0c10;
+    --bg-surface: #111318;
+    --bg-card: #161a22;
+    --bg-card-hover: #1c2130;
+    --bg-elevated: #1f2535;
 
-    --text-primary: #ffffff;
-    --text-secondary: #9ca3af;
-    --text-muted: #6b7280;
+    /* --- Text --- */
+    --text-primary: #f0f2f7;
+    --text-secondary: #8b95a8;
+    --text-muted: #525d6e;
+    --text-inverse: #0a0c10;
 
-    /* Accents - Modern but not Neon */
-    --primary: #3b82f6;
-    /* Refined Blue */
-    --primary-hover: #2563eb;
-    --primary-light: rgba(59, 130, 246, 0.1);
+    /* --- Brand / Primary --- */
+    --primary: #4f8ef7;
+    --primary-dark: #2563eb;
+    --primary-light: rgba(79, 142, 247, 0.12);
+    --primary-glow: rgba(79, 142, 247, 0.25);
 
-    --accent-success: #10b981;
-    /* Emerald Green */
-    --accent-warning: #f59e0b;
-    /* Amber */
-    --accent-danger: #ef4444;
-    /* Red */
-    --accent-full: #374151;
-    /* Gray for full state */
+    /* --- Semantic Colors --- */
+    --success: #22c55e;
+    --success-light: rgba(34, 197, 94, 0.10);
+    --success-glow: rgba(34, 197, 94, 0.20);
 
-    /* Glassmorphism */
-    --glass-bg: rgba(24, 27, 33, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+    --warning: #f59e0b;
+    --warning-light: rgba(245, 158, 11, 0.10);
+    --warning-glow: rgba(245, 158, 11, 0.20);
 
-    /* Spacing & sizing */
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --container-width: 1200px;
+    --danger: #ef4444;
+    --danger-light: rgba(239, 68, 68, 0.10);
 
-    /* Typography */
-    --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --neutral: #374151;
+    --neutral-light: rgba(55, 65, 81, 0.30);
+
+    /* --- Borders & Surfaces --- */
+    --border: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --border-focus: var(--primary);
+
+    /* --- Shadows --- */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-primary: 0 4px 20px var(--primary-glow);
+    --shadow-success: 0 4px 20px var(--success-glow);
+
+    /* --- Radius --- */
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-full: 9999px;
+
+    /* --- Spacing --- */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    /* --- Typography --- */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'SF Mono', 'Fira Code', monospace;
+
+    /* --- Transitions --- */
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.25s ease;
+    --transition-slow: 0.4s ease;
+
+    /* --- Layout --- */
+    --max-mobile: 480px;
+    --max-desktop: 1200px;
 }
 
-/* Reset & Base */
-* {
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     background-color: var(--bg-app);
     color: var(--text-primary);
-    font-family: var(--font-body);
-    line-height: 1.5;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
 }
 
-/* Layout */
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+
+/* ============================================================
+   3. LAYOUT
+   ============================================================ */
 .app-container {
-    max-width: 480px;
-    /* Mobile-first default constraint for desktop view */
+    max-width: var(--max-mobile);
     margin: 0 auto;
-    min-height: 100vh;
-    background-color: var(--bg-app);
+    min-height: 100dvh;
+    background-color: var(--bg-surface);
     position: relative;
-    border-left: 1px solid var(--glass-border);
-    border-right: 1px solid var(--glass-border);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
 }
 
 @media (min-width: 768px) {
     .app-container {
-        max-width: var(--container-width);
+        max-width: var(--max-desktop);
         border: none;
-        padding: 0 2rem;
+        padding: 0 var(--space-xl);
+        background-color: var(--bg-app);
     }
 }
 
-/* Header */
+
+/* ============================================================
+   4. HEADER
+   ============================================================ */
 .main-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 1.25rem;
-    margin-bottom: 1rem;
+    padding: var(--space-lg) var(--space-lg);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 12, 16, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
 }
 
 .logo-container {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-sm);
 }
 
 .logo-container h1 {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
     font-weight: 800;
-    letter-spacing: -0.05em;
-    background: linear-gradient(to right, #ffffff, #9ca3af);
+    letter-spacing: -0.06em;
+    background: linear-gradient(135deg, #ffffff 0%, #8b95a8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .badge {
-    background-color: var(--primary-light);
+    background: var(--primary-light);
     color: var(--primary);
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
-    border: 1px solid rgba(59, 130, 246, 0.2);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(79, 142, 247, 0.25);
 }
 
 .icon-btn {
@@ -118,332 +208,488 @@ body {
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    transition: color 0.2s;
+    transition: color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
 }
 
 .icon-btn:hover {
     color: var(--text-primary);
+    background: var(--bg-elevated);
 }
 
-/* Hero Section */
+
+/* ============================================================
+   5. HERO SECTION
+   ============================================================ */
 .hero-section {
-    padding: 0 1.25rem 2rem;
+    padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+    pointer-events: none;
 }
 
 .hero-section h2 {
-    font-size: 1.875rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    line-height: 1.2;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+    margin-bottom: var(--space-sm);
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .hero-section p {
     color: var(--text-secondary);
     font-size: 1rem;
+    font-weight: 400;
 }
 
-/* Game Board */
+
+/* ============================================================
+   6. GAME BOARD
+   ============================================================ */
 .game-board {
-    padding: 0 1.25rem 2rem;
+    padding: 0 var(--space-lg) var(--space-2xl);
+    flex: 1;
 }
 
 .section-header {
-    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
 }
 
 .section-header h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
 }
 
 .games-grid {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--space-md);
 }
 
 @media (min-width: 768px) {
     .games-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: var(--space-lg);
     }
 }
 
-/* Game Cards */
+
+/* ============================================================
+   7. GAME CARDS
+   ============================================================ */
 .game-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--glass-border);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: var(--radius-md);
     overflow: hidden;
-    transition: transform 0.2s, background-color 0.2s;
-    box-shadow: var(--card-shadow);
+    transition:
+        transform var(--transition-base),
+        border-color var(--transition-base),
+        box-shadow var(--transition-base);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
 }
 
 .game-card:hover {
-    transform: translateY(-2px);
-    background-color: var(--bg-card-hover);
-    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
 }
 
+/* Status Banner */
 .card-status {
-    padding: 0.5rem 1rem;
+    padding: 0.45rem var(--space-md);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    border-bottom: 1px solid var(--glass-border);
+    gap: 0.45rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .card-status.open {
-    color: var(--accent-success);
-    background-color: rgba(16, 185, 129, 0.05);
+    color: var(--success);
+    background: var(--success-light);
 }
 
 .card-status.warning {
-    color: var(--accent-warning);
-    background-color: rgba(245, 158, 11, 0.05);
+    color: var(--warning);
+    background: var(--warning-light);
 }
 
 .card-status.full {
     color: var(--text-muted);
-    background-color: rgba(55, 65, 81, 0.2);
+    background: var(--neutral-light);
 }
 
+/* Pulsing dot */
 .status-dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background-color: currentColor;
-    box-shadow: 0 0 8px currentColor;
+    background: currentColor;
+    flex-shrink: 0;
 }
 
+.card-status.open .status-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.card-status.warning .status-dot {
+    animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.75);
+    }
+}
+
+/* Card Body */
 .card-content {
-    padding: 1.25rem;
+    padding: var(--space-lg);
 }
 
 .game-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 1rem;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
 }
 
 .game-title {
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.4;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
     color: var(--text-primary);
+    letter-spacing: -0.01em;
 }
 
 .game-price {
-    background-color: var(--glass-border);
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-sm);
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid rgba(79, 142, 247, 0.2);
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-full);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
-    margin-left: 0.75rem;
+    flex-shrink: 0;
 }
 
+/* Game Details */
 .game-details {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
+    gap: 0.45rem;
+    margin-bottom: var(--space-lg);
 }
 
 .detail-item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.625rem;
     color: var(--text-secondary);
-    font-size: 0.9375rem;
+    font-size: 0.9rem;
 }
 
 .detail-item .icon {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     color: var(--text-muted);
+    flex-shrink: 0;
 }
 
+/* Progress */
 .player-progress {
-    margin-bottom: 1.25rem;
+    margin-bottom: var(--space-lg);
 }
 
 .progress-bar {
-    height: 6px;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
     overflow: hidden;
-    margin-bottom: 0.375rem;
+    margin-bottom: 0.4rem;
+}
+
+.progress-bar.large {
+    height: 9px;
 }
 
 .progress-fill {
     height: 100%;
-    background-color: var(--primary);
-    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+    border-radius: var(--radius-full);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .progress-fill.warning {
-    background-color: var(--accent-warning);
+    background: linear-gradient(90deg, #d97706, var(--warning));
 }
 
 .progress-fill.full {
-    background-color: var(--accent-full);
+    background: var(--neutral);
 }
 
 .progress-text {
-    font-size: 0.8125rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
     display: block;
     text-align: right;
+    font-variant-numeric: tabular-nums;
 }
 
-/* Buttons */
+/* Full state card */
+.full-state {
+    opacity: 0.65;
+}
+
+
+/* ============================================================
+   8. BUTTONS
+   ============================================================ */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.75rem 1.5rem;
+    gap: var(--space-sm);
+    padding: 0.8125rem var(--space-lg);
     border-radius: var(--radius-sm);
     font-size: 0.9375rem;
-    font-weight: 500;
-    transition: all 0.2s;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition:
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast),
+        opacity var(--transition-fast);
     cursor: pointer;
     border: none;
     text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background var(--transition-fast);
+    border-radius: inherit;
+}
+
+.btn:active::after {
+    background: rgba(255, 255, 255, 0.06);
 }
 
 .full-width {
     width: 100%;
 }
 
+/* Primary */
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
-    color: white;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    box-shadow: var(--shadow-primary);
 }
 
 .btn-primary:hover {
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    box-shadow: 0 6px 24px var(--primary-glow);
     transform: translateY(-1px);
 }
 
 .btn-primary:active {
     transform: translateY(0);
+    box-shadow: var(--shadow-primary);
 }
 
+/* Secondary */
 .btn-secondary {
-    background-color: rgba(255, 255, 255, 0.05);
+    background: var(--bg-elevated);
     color: var(--text-secondary);
+    border: 1px solid var(--border);
 }
 
 .btn-secondary:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 0.1);
+    background: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
 }
 
+/* Disabled */
 .btn:disabled {
-    opacity: 0.6;
+    opacity: 0.45;
     cursor: not-allowed;
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text-muted);
-    box-shadow: none;
+    transform: none !important;
+    box-shadow: none !important;
 }
 
-/* Footer */
+/* Large */
+.btn-lg {
+    padding: 0.9375rem var(--space-xl);
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+}
+
+/* WhatsApp */
+.btn-whatsapp {
+    background: #25D366;
+    color: #fff;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-whatsapp:hover {
+    background: #1faf53;
+    transform: translateY(-1px);
+}
+
+
+/* ============================================================
+   9. FOOTER
+   ============================================================ */
 .app-footer {
     text-align: center;
-    padding: 2rem 1.25rem;
+    padding: var(--space-xl) var(--space-lg);
     color: var(--text-muted);
-    font-size: 0.8125rem;
-    border-top: 1px solid var(--glass-border);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
 }
 
-/* Responsive Utilities */
-.full-state {
-    opacity: 0.8;
-}
 
-/* --- NEW STYLES for Detail/Join/Admin --- */
-
-@media (min-width: 768px) {
-    .app-container {
-        max-width: var(--container-width);
-        border: none;
-        padding: 0 2rem;
-    }
-}
-
-/* Page Headers */
+/* ============================================================
+   10. PAGE HEADERS (Detail / Join / Admin)
+   ============================================================ */
 .detail-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.5rem 1.25rem;
-    margin-bottom: 0.5rem;
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 12, 16, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 .detail-header h1 {
-    font-size: 1.125rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
-/* Page Content Generic */
+
+/* ============================================================
+   11. PAGE CONTENT
+   ============================================================ */
 .page-content {
-    padding: 0 1.25rem 6rem;
-    /* Bottom padding for sticky footer */
+    padding: var(--space-lg) var(--space-lg) 7rem;
 }
 
 .page-content.center-content {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 2rem;
+    padding-top: var(--space-xl);
     text-align: center;
 }
 
-/* Detail Page Styles */
+
+/* ============================================================
+   12. DETAIL PAGE
+   ============================================================ */
 .game-hero {
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-xl);
 }
 
 .detail-badge {
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--space-md);
     display: inline-block;
 }
 
 .detail-title {
     font-size: 1.75rem;
-    line-height: 1.2;
-    margin-bottom: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+    margin-bottom: var(--space-md);
 }
 
 .detail-price-tag {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--accent-success);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--success);
 }
 
+/* Info Card */
 .info-card {
-    background-color: var(--bg-card);
+    background: var(--bg-card);
     border-radius: var(--radius-md);
-    border: 1px solid var(--glass-border);
-    padding: 1.25rem;
-    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-xl);
 }
 
 .info-row {
     display: flex;
-    gap: 1rem;
+    gap: var(--space-md);
     align-items: flex-start;
 }
 
 .info-icon {
     color: var(--text-muted);
-    background-color: rgba(255, 255, 255, 0.03);
+    background: var(--bg-elevated);
     padding: 0.5rem;
     border-radius: var(--radius-sm);
     display: flex;
@@ -451,11 +697,12 @@ body {
     height: 40px;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 .info-icon svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
 }
 
 .info-text {
@@ -464,134 +711,143 @@ body {
 }
 
 .info-text .label {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     color: var(--text-muted);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
+    font-weight: 600;
 }
 
 .info-text .value {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-primary);
+    font-size: 0.9375rem;
 }
 
 .info-text .sub-value {
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
 }
 
 .link-text {
     color: var(--primary);
     text-decoration: none;
     font-size: 0.875rem;
-    margin-top: 0.25rem;
+    margin-top: 0.2rem;
+    font-weight: 500;
+}
+
+.link-text:hover {
+    text-decoration: underline;
 }
 
 .divider {
     height: 1px;
-    background-color: var(--glass-border);
-    margin: 1rem 0;
+    background: var(--border);
+    margin: var(--space-md) 0;
 }
 
+/* Capacity */
 .capacity-section {
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-xl);
 }
 
 .capacity-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--space-md);
 }
 
 .capacity-header h3 {
-    font-size: 1rem;
-    font-weight: 600;
-}
-
-.progress-bar.large {
-    height: 10px;
+    font-size: 0.9375rem;
+    font-weight: 700;
 }
 
 .capacity-note {
     font-size: 0.875rem;
-    color: var(--accent-success);
-    margin-top: 0.5rem;
-    margin-bottom: 1rem;
+    color: var(--success);
+    margin-top: var(--space-sm);
+    margin-bottom: var(--space-md);
+    font-weight: 500;
 }
 
+/* Avatars */
 .player-avatars {
     display: flex;
-    gap: 0.5rem;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
 }
 
 .avatar {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: var(--bg-card-hover);
-    border: 1px solid var(--glass-border);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-secondary);
 }
 
+/* Rules */
 .rules-section h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    margin-bottom: var(--space-md);
 }
 
 .rules-section ul {
-    list-style-type: none;
-    padding-left: 0;
+    list-style: none;
+    padding: 0;
 }
 
 .rules-section li {
     font-size: 0.9375rem;
     color: var(--text-secondary);
-    margin-bottom: 0.5rem;
-    position: relative;
+    margin-bottom: var(--space-sm);
     padding-left: 1.25rem;
+    position: relative;
 }
 
 .rules-section li::before {
-    content: "•";
+    content: '•';
     color: var(--primary);
     position: absolute;
     left: 0;
-    font-weight: bold;
+    font-weight: 900;
 }
 
-/* Sticky Footer */
+
+/* ============================================================
+   13. STICKY FOOTER (CTA Bar)
+   ============================================================ */
 .sticky-footer {
     position: fixed;
     bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: var(--bg-card);
-    border-top: 1px solid var(--glass-border);
-    padding: 1rem 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: var(--max-mobile);
+    background: rgba(17, 19, 24, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-strong);
+    padding: var(--space-md) var(--space-lg);
     display: flex;
     justify-content: space-between;
     align-items: center;
     z-index: 100;
+    gap: var(--space-md);
 }
 
 @media (min-width: 768px) {
     .sticky-footer {
-        position: absolute;
-        /* Stick to container relative */
-        max-width: var(--container-width);
-        margin: 0 auto;
-        left: auto;
-        right: auto;
-        width: 100%;
-        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        max-width: var(--max-desktop);
     }
 }
 
@@ -602,8 +858,9 @@ body {
 
 .footer-price {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text-primary);
+    letter-spacing: -0.03em;
 }
 
 .footer-note {
@@ -611,23 +868,22 @@ body {
     color: var(--text-muted);
 }
 
-.btn-lg {
-    padding: 0.875rem 2rem;
-    font-size: 1rem;
-}
 
-/* Forms (Join Page) */
+/* ============================================================
+   14. FORMS (Join Page)
+   ============================================================ */
 .game-summary-card {
-    background: linear-gradient(to right, rgba(59, 130, 246, 0.1), transparent);
-    border-left: 4px solid var(--primary);
-    padding: 1rem;
-    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--primary-light) 0%, transparent 100%);
+    border-left: 3px solid var(--primary);
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-xl);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 .game-summary-card h3 {
-    font-size: 1rem;
-    margin-bottom: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
 }
 
 .game-summary-card p {
@@ -636,67 +892,86 @@ body {
 }
 
 .form-group {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-lg);
 }
 
 .form-group label {
     display: block;
-    font-size: 0.875rem;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-bottom: var(--space-sm);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .form-input {
     width: 100%;
-    background-color: var(--bg-card);
-    border: 1px solid var(--glass-border);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    padding: 0.875rem 1rem;
+    padding: 0.875rem var(--space-md);
     font-size: 1rem;
-    color: white;
-    font-family: inherit;
-    transition: border-color 0.2s;
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    outline: none;
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
 }
 
 .form-input:focus {
-    outline: none;
     border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
 }
 
 .input-with-prefix {
     display: flex;
     align-items: center;
-    background-color: var(--bg-card);
-    border: 1px solid var(--glass-border);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     overflow: hidden;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-with-prefix:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
 }
 
 .input-with-prefix .prefix {
-    padding-left: 1rem;
-    padding-right: 0.5rem;
+    padding: 0 var(--space-md);
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    border-right: 1px solid var(--border);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background: var(--bg-elevated);
+    white-space: nowrap;
 }
 
 .input-with-prefix .form-input {
     border: none;
-    padding-left: 0;
+    padding-left: var(--space-md);
     background: transparent;
+    box-shadow: none !important;
 }
 
 .input-help {
     font-size: 0.75rem;
     color: var(--text-muted);
-    margin-top: 0.5rem;
+    margin-top: var(--space-sm);
 }
 
-/* Radio Cards (Skill Level) */
+/* Radio Cards */
 .radio-group-vertical {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--space-sm);
 }
 
 .radio-card {
@@ -707,21 +982,29 @@ body {
 .radio-card input {
     position: absolute;
     opacity: 0;
+    width: 0;
+    height: 0;
 }
 
 .radio-content {
-    background-color: var(--bg-card);
-    border: 1px solid var(--glass-border);
-    padding: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 0.875rem var(--space-md);
     border-radius: var(--radius-sm);
-    transition: all 0.2s;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
     display: flex;
     flex-direction: column;
 }
 
+.radio-card:hover .radio-content {
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+}
+
 .radio-title {
-    font-weight: 600;
-    margin-bottom: 0.25rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    margin-bottom: 0.15rem;
 }
 
 .radio-desc {
@@ -731,7 +1014,8 @@ body {
 
 .radio-card input:checked+.radio-content {
     border-color: var(--primary);
-    background-color: rgba(59, 130, 246, 0.1);
+    background: var(--primary-light);
+    box-shadow: 0 0 0 1px var(--primary);
 }
 
 .radio-card input:checked+.radio-content .radio-title {
@@ -742,69 +1026,91 @@ body {
     text-align: center;
     font-size: 0.75rem;
     color: var(--text-muted);
-    margin-top: 1rem;
+    margin-top: var(--space-md);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: var(--space-sm);
 }
 
-/* Confirmation Page */
+.form-actions {
+    margin-top: var(--space-xl);
+}
+
+
+/* ============================================================
+   15. CONFIRMATION PAGE
+   ============================================================ */
 .success-header {
-    margin-bottom: 2.5rem;
+    margin-bottom: var(--space-xl);
 }
 
 .success-icon {
     width: 80px;
     height: 80px;
-    background-color: rgba(16, 185, 129, 0.1);
-    color: var(--accent-success);
+    background: var(--success-light);
+    color: var(--success);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1.5rem;
-    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    margin: 0 auto var(--space-lg);
+    box-shadow: 0 0 32px var(--success-glow);
+    animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pop-in {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 .timer-badge {
-    background-color: rgba(245, 158, 11, 0.1);
-    color: var(--accent-warning);
+    background: var(--warning-light);
+    color: var(--warning);
     border: 1px solid rgba(245, 158, 11, 0.3);
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    font-weight: 700;
-    font-family: monospace;
+    padding: 0.5rem var(--space-md);
+    border-radius: var(--radius-full);
+    font-weight: 800;
+    font-family: var(--font-mono);
     font-size: 1.25rem;
     display: inline-block;
-    margin-top: 0.5rem;
+    margin-top: var(--space-sm);
+    letter-spacing: 0.05em;
 }
 
 .payment-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--glass-border);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 1.5rem;
+    padding: var(--space-lg);
     text-align: left;
     width: 100%;
     max-width: 360px;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-xl);
 }
 
 .payment-amount {
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text-primary);
-    margin-bottom: 1.5rem;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-lg);
 }
 
 .qr-placeholder {
     width: 100%;
     aspect-ratio: 1;
-    background-color: white;
-    padding: 1rem;
+    background: #fff;
+    padding: var(--space-md);
     border-radius: var(--radius-sm);
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-lg);
 }
 
 .qr-box {
@@ -816,48 +1122,154 @@ body {
     justify-content: center;
     color: #333;
     font-weight: 700;
+    font-size: 0.875rem;
 }
 
 .payment-row {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 0.75rem 0;
-    border-bottom: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--border);
     font-size: 0.9375rem;
 }
 
 .copy-text {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-sm);
     cursor: pointer;
-    color: var(--accent-success);
+    color: var(--success);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: opacity var(--transition-fast);
+}
+
+.copy-text:hover {
+    opacity: 0.75;
 }
 
 .payment-steps {
-    margin-top: 1.5rem;
+    margin-top: var(--space-lg);
     font-size: 0.875rem;
     color: var(--text-secondary);
 }
 
 .payment-steps li {
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-sm);
+    padding-left: var(--space-md);
+    position: relative;
 }
 
-.btn-whatsapp {
-    background-color: #25D366;
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 1rem;
-    border-radius: var(--radius-sm);
-    transition: background-color 0.2s;
+.payment-steps li::before {
+    content: counter(step);
+    counter-increment: step;
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 700;
 }
 
-.btn-whatsapp:hover {
-    background-color: #1faf53;
+.payment-steps {
+    counter-reset: step;
+}
+
+
+/* ============================================================
+   16. ENTRANCE ANIMATIONS
+   ============================================================ */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-card {
+    animation: fade-up 0.4s ease both;
+}
+
+.games-grid .game-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.games-grid .game-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.games-grid .game-card:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.games-grid .game-card:nth-child(4) {
+    animation-delay: 0.26s;
+}
+
+.games-grid .game-card:nth-child(5) {
+    animation-delay: 0.33s;
+}
+
+.hero-section {
+    animation: fade-up 0.35s ease both;
+}
+
+
+/* ============================================================
+   17. UTILITY CLASSES
+   ============================================================ */
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-warning {
+    color: var(--warning);
+}
+
+.text-primary-color {
+    color: var(--primary);
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+.mt-sm {
+    margin-top: var(--space-sm);
+}
+
+.mt-md {
+    margin-top: var(--space-md);
+}
+
+.mt-lg {
+    margin-top: var(--space-lg);
+}
+
+.mb-sm {
+    margin-bottom: var(--space-sm);
+}
+
+.mb-md {
+    margin-bottom: var(--space-md);
+}
+
+.mb-lg {
+    margin-bottom: var(--space-lg);
 }
